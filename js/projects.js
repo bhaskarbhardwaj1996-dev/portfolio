@@ -23,6 +23,8 @@
         { name: 'Chahana Jewel Co.', category: 'E-commerce', tag: 'Jewellery Brand', note: 'Shopify e-commerce build for a jewellery brand.', stack: ['Shopify', 'E-commerce'], url: 'https://chahanajewelco.com/', img: 'images/project-chahana.png' },
         { name: 'Edot Solutions', category: 'Marketing', tag: 'Real Estate Digital Marketing', note: 'Corporate website for a real estate digital marketing company.', stack: ['WordPress', 'Marketing'], url: 'https://edotsolutions.in/home/', img: 'images/project-edot.png' },
         { name: 'AJTB Bengal', category: 'Real Estate', tag: 'Real Estate Project', note: 'Real estate project website built on WordPress.', stack: ['WordPress', 'Real Estate'], url: 'https://ajtbengal.com/', img: 'images/project-ajtbengal.png' },
+        
+        { name: 'Cane Creme', category: 'E-commerce', tag: 'Healthy Snacks & Gifting Brand', note: 'D2C e-commerce brand for healthy snacks and premium gifting.', stack: ['E-commerce', 'D2C'], url: 'https://www.canecreme.co/', img: 'images/project-canecreme.png' },
 
         { name: 'Somani Realtors', category: 'Real Estate', tag: 'Real Estate Company', note: 'Corporate real estate company website.', stack: ['WordPress', 'Real Estate'], url: 'https://somanirealtors.com/', img: 'images/project-somani.png' },
         { name: 'Innara Vista', category: 'Real Estate', tag: 'Real Estate Landing Page', note: 'High-conversion landing page for a real estate project.', stack: ['WordPress', 'Real Estate'], url: 'https://dazzlerealty.in/innara-vista/', img: 'images/project-innara.png' },

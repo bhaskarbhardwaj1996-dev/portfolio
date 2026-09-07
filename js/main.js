@@ -295,7 +295,7 @@
         { name: 'Noorvyaa', url: 'https://noorvyaa.com/', note: 'Jewellery Brand — E-commerce', img: 'images/project-noorvyaa.png' },
         { name: 'True Marketing Talk', url: 'https://truemarketingtalk.com/', note: 'Digital Marketing Agency', img: 'images/project-truemarketing.png' },
         { name: 'Chahana Jewel Co.', url: 'https://chahanajewelco.com/', note: 'Jewellery Brand — E-commerce', img: 'images/project-chahana.png' },
-        { name: 'Edot Solutions', url: 'https://edotsolutions.in/home/', note: 'Real Estate Digital Marketing Company', img: 'images/project-edot.png' },
+        { name: 'Cane Creme', url: 'https://www.canecreme.co/', note: 'Healthy Snacks & Gifting Brand', img: 'images/project-canecreme.png' },
         { name: 'AJTB Bengal', url: 'https://ajtbengal.com/', note: 'Real Estate Project Website', img: 'images/project-ajtbengal.png' }
     ];
 
