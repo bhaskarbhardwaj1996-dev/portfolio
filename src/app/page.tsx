@@ -1,0 +1,436 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Download,
+  Code2,
+  Gauge,
+  ShoppingBag,
+  CheckCircle2,
+  Mail,
+} from "lucide-react";
+import { FEATURED_PROJECTS } from "@/data/projects";
+import { EXPERIENCE } from "@/data/experience";
+import LiveTimeBadge from "@/components/LiveTimeBadge";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
+import SpotlightCard from "@/components/motion/SpotlightCard";
+
+const PROOF_METRICS = [
+  { value: "4+ Years", label: "Production Experience" },
+  { value: "99–100", label: "Lighthouse Perf · Aashray Homes" },
+  { value: "WP · Shopify · Next.js", label: "Core Platform Stack" },
+  { value: "4+ hrs Overlap", label: "US / EU Remote Ready" },
+];
+
+const CAPABILITIES = [
+  {
+    icon: Code2,
+    title: "WordPress & PHP Architecture",
+    description:
+      "Custom themes, modular template architecture, custom plugins, and WooCommerce builds without heavy page-builder bloat.",
+    points: [
+      "Modular PHP templates & clean hook architecture",
+      "Custom REST API, CRM & payment gateway integrations",
+      "Database migrations, security hardening & debugging",
+    ],
+  },
+  {
+    icon: ShoppingBag,
+    title: "E-Commerce & Conversion UX",
+    description:
+      "Shopify Liquid and WooCommerce storefronts engineered for fast mobile discovery, clean checkout flows, and lower app bloat.",
+    points: [
+      "Native Shopify Liquid cart drawers & predictive search",
+      "Zero-bloat UX fixes that replace paid third-party apps",
+      "Mobile-first ergonomics tuned for paid-ad traffic",
+    ],
+  },
+  {
+    icon: Gauge,
+    title: "Performance & Modern Delivery",
+    description:
+      "Systematic Core Web Vitals engineering from asset pipelines and font loading to modern React / Next.js frontends.",
+    points: [
+      "Verified 99/100 mobile & 100/100 desktop Lighthouse build",
+      "Conditional asset enqueuing, WebP/AVIF & 0 CLS layouts",
+      "Git workflows, staging QA, Vercel CI/CD & async handoffs",
+    ],
+  },
+];
+
+export default function HomePage() {
+  return (
+    <main className="pt-20">
+      {/* ============ 1. HERO (ARCHITECTURAL GRID + ZERO-LCP-PENALTY CSS MOTION) ============ */}
+      <section className="relative bg-swiss-grid border-b border-primary/10">
+        {/* Soft radial mask so the grid fades cleanly at the edges */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_35%,var(--color-bg)_85%)]"
+        />
+
+        <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+          <div className="animate-hero-1">
+            <LiveTimeBadge />
+          </div>
+
+          <h1 className="animate-hero-2 mt-7 max-w-4xl font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[4.35rem] font-black tracking-[-0.035em] leading-[1.03] text-primary">
+            WordPress &amp; Web Platform Engineer<span className="text-accent">.</span>
+          </h1>
+
+          <p className="animate-hero-3 mt-6 max-w-2xl text-base sm:text-lg text-primary/65 leading-relaxed">
+            4+ years building custom WordPress themes and plugins, Shopify &amp; WooCommerce
+            storefronts, and API-driven web platforms engineered for{" "}
+            <span className="text-primary font-medium">fast Core Web Vitals</span> and
+            conversion.
+          </p>
+
+          <div className="animate-hero-4 mt-9 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#work"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-accent hover:-translate-y-0.5 shadow-sm"
+            >
+              Read Case Studies
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+            <a
+              href="https://github.com/bhaskarbhardwaj1996-dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-primary transition-all duration-300 hover:border-primary hover:-translate-y-0.5"
+            >
+              GitHub
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href="/resume/Bhaskar-Bhardwaj-Resume.pdf"
+              download="Bhaskar-Bhardwaj-Resume.pdf"
+              className="group inline-flex items-center gap-2 rounded-full border border-primary/15 bg-bg/60 px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-primary/75 transition-all duration-300 hover:border-accent hover:text-accent hover:-translate-y-0.5"
+            >
+              Resume
+              <Download className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
+          </div>
+
+          {/* Proof Strip */}
+          <div className="animate-hero-4 mt-16 grid grid-cols-2 lg:grid-cols-4 border-y border-primary/10 bg-surface/65 backdrop-blur-xs divide-y lg:divide-y-0 lg:divide-x divide-primary/10">
+            {PROOF_METRICS.map((item) => (
+              <div key={item.label} className="py-5 px-4 lg:px-6">
+                <p className="font-sans text-lg sm:text-xl font-bold tracking-tight text-primary">
+                  {item.value}
+                </p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-primary/50">
+                  {item.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 2. SELECTED CASE STUDIES ============ */}
+      <section id="work" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+                // Selected Case Studies
+              </p>
+              <h2 className="mt-3 font-sans text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] text-primary">
+                Production Work, Documented.
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-primary/70 hover:text-accent transition-colors"
+            >
+              View All 10 Projects
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="space-y-10">
+          {FEATURED_PROJECTS.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 0.06}>
+              <article className="group/card grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 rounded-2xl border border-primary/10 bg-surface p-5 sm:p-8 transition-all duration-500 hover:border-primary/25 hover:shadow-[0_20px_50px_-24px_rgba(17,17,17,0.16)]">
+                {/* Screenshot */}
+                <div className="lg:col-span-6">
+                  <Link
+                    href={`/work/${project.slug}`}
+                    className="group/img relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-primary/10 bg-bg"
+                  >
+                    <Image
+                      src={project.img}
+                      alt={`${project.name} production website`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      priority={index === 0}
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover/img:scale-[1.03]"
+                    />
+                  </Link>
+                </div>
+
+                {/* Engineering Details */}
+                <div className="lg:col-span-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+                        0{index + 1} · {project.category}
+                      </span>
+                      <span className="text-primary/25">/</span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-primary/55">
+                        {project.role}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-sans text-2xl sm:text-3xl font-bold tracking-tight text-primary transition-colors duration-300 group-hover/card:text-accent">
+                      {project.name}
+                    </h3>
+
+                    <p className="mt-3 text-sm sm:text-base text-primary/65 leading-relaxed">
+                      {project.summary}
+                    </p>
+
+                    {project.metrics && (
+                      <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+                        {project.metrics.map((metric) => (
+                          <div
+                            key={metric.label}
+                            className="rounded-lg border border-primary/10 bg-bg/70 px-3.5 py-2.5 transition-colors duration-300 group-hover/card:border-primary/15"
+                          >
+                            <p className="font-mono text-sm font-bold text-primary">
+                              {metric.value}
+                            </p>
+                            <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-primary/50">
+                              {metric.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-primary/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-primary/70"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-7 pt-5 border-t border-primary/10 flex flex-wrap items-center gap-4">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="group/btn inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-accent"
+                    >
+                      Read Breakdown
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                    </Link>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/ext inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-primary/70 hover:text-accent transition-colors"
+                    >
+                      Live Site
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/ext:translate-x-0.5 group-hover/ext:-translate-y-0.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ 3. ENGINEERING CAPABILITIES (DARK SPOTLIGHT SECTION) ============ */}
+      <section id="capabilities" className="relative bg-[#0A0A0A] bg-dark-grid text-white py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+                // Engineering Standards
+              </p>
+              <h2 className="mt-3 font-sans text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em]">
+                Built for Teams That Care About Code &amp; Speed.
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-white/60 leading-relaxed">
+                No bloated templates or guesswork. I ship maintainable codebases, clean Git
+                histories, and measurable performance improvements across WordPress, Shopify, and
+                modern web stacks.
+              </p>
+            </div>
+          </Reveal>
+
+          <StaggerGroup className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CAPABILITIES.map((cap) => {
+              const Icon = cap.icon;
+              return (
+                <StaggerItem key={cap.title} className="h-full">
+                  <SpotlightCard className="h-full rounded-2xl border border-white/10 bg-[#111111]/90 p-7 flex flex-col justify-between">
+                    <div>
+                      <div className="w-10 h-10 rounded-lg border border-white/15 bg-white/5 flex items-center justify-center text-accent">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <h3 className="mt-6 font-sans text-xl font-bold tracking-tight">
+                        {cap.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-white/60 leading-relaxed">
+                        {cap.description}
+                      </p>
+                    </div>
+
+                    <ul className="mt-6 pt-5 border-t border-white/10 space-y-2.5">
+                      {cap.points.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-white/75"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </SpotlightCard>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+
+          {/* Remote Readiness Bar */}
+          <Reveal delay={0.1}>
+            <SpotlightCard className="mt-10 rounded-2xl border border-white/10 bg-[#111111]/90 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+                  Remote Collaboration Protocol
+                </p>
+                <p className="mt-2 text-sm sm:text-base text-white/75 max-w-2xl">
+                  Experienced working asynchronously with founders, designers, and marketing teams.
+                  Clean PRs, staging verification, documented handoffs, and 4+ hours daily overlap
+                  with EU &amp; US Eastern schedules.
+                </p>
+              </div>
+              <a
+                href="https://github.com/bhaskarbhardwaj1996-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group shrink-0 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-accent hover:text-accent"
+              >
+                Inspect GitHub
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </SpotlightCard>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============ 4. EXPERIENCE TIMELINE ============ */}
+      <section
+        id="experience"
+        className="mx-auto max-w-6xl px-6 py-20 md:py-28 border-b border-primary/10"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28">
+              <Reveal>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+                  // Career History
+                </p>
+                <h2 className="mt-3 font-sans text-3xl sm:text-4xl font-black tracking-[-0.03em] text-primary">
+                  4+ Years Shipping Production Sites.
+                </h2>
+                <p className="mt-4 text-sm sm:text-base text-primary/60 leading-relaxed">
+                  Consistent delivery across software companies and digital agencies — owning custom
+                  themes, e-commerce engineering, API integrations, and site reliability.
+                </p>
+                <a
+                  href="/resume/Bhaskar-Bhardwaj-Resume.pdf"
+                  download="Bhaskar-Bhardwaj-Resume.pdf"
+                  className="group mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-primary hover:text-accent transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+                  Download Full Resume
+                </a>
+              </Reveal>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <StaggerGroup className="border-l border-primary/15 pl-7 sm:pl-10 space-y-12">
+              {EXPERIENCE.map((item) => (
+                <StaggerItem key={item.id} className="group/exp relative">
+                  <span
+                    className="absolute -left-[34px] sm:-left-[46px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-bg transition-all duration-300 group-hover/exp:border-accent group-hover/exp:bg-accent group-hover/exp:scale-125"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                      {item.period}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-primary/45">
+                      {item.location}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-sans text-xl sm:text-2xl font-bold tracking-tight text-primary">
+                    {item.role}
+                  </h3>
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary/60 mt-0.5">
+                    {item.company}
+                  </p>
+                  <ul className="mt-4 space-y-2.5 text-sm sm:text-base text-primary/70 leading-relaxed">
+                    {item.highlights.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 5. CONTACT CTA ============ */}
+      <section id="contact" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <Reveal>
+          <SpotlightCard className="rounded-3xl border border-white/10 bg-primary text-white p-8 sm:p-14 md:p-16">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">// Contact</p>
+            <h2 className="mt-4 max-w-2xl font-sans text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.08]">
+              Hiring for a remote engineering role or need a reliable technical partner?
+            </h2>
+            <p className="mt-5 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed">
+              Reach out directly via email or LinkedIn. I typically reply within a few hours with
+              clear next steps.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="mailto:bhaskarbhardwaj1996@gmail.com"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary transition-all duration-300 hover:bg-accent hover:text-white hover:-translate-y-0.5"
+              >
+                <Mail className="w-4 h-4" />
+                bhaskarbhardwaj1996@gmail.com
+              </a>
+              <a
+                href="https://www.linkedin.com/in/bhaskar-bhardwaj-/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-accent hover:text-accent hover:-translate-y-0.5"
+              >
+                LinkedIn
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+          </SpotlightCard>
+        </Reveal>
+      </section>
+    </main>
+  );
+}
