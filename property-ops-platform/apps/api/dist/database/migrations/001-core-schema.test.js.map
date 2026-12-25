@@ -1,1 +1,0 @@
-{"version":3,"file":"001-core-schema.test.js","sourceRoot":"","sources":["../../../src/database/migrations/001-core-schema.test.ts"],"names":[],"mappings":";;AAAA,wDAA6D;AAE7D,QAAQ,CAAC,uBAAuB,EAAE,GAAG,EAAE;IACrC,EAAE,CAAC,sDAAsD,EAAE,KAAK,IAAI,EAAE;QACpE,MAAM,MAAM,CAAC,IAAA,2CAAwB,GAAE,CAAC,CAAC,QAAQ,CAAC,aAAa,EAAE,CAAC;IACpE,CAAC,CAAC,CAAC;AACL,CAAC,CAAC,CAAC"}
