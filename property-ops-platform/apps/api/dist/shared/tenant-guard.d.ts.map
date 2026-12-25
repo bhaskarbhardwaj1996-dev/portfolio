@@ -1,0 +1,1 @@
+{"version":3,"file":"tenant-guard.d.ts","sourceRoot":"","sources":["../../src/shared/tenant-guard.ts"],"names":[],"mappings":"AAAA,OAAO,EAAc,WAAW,EAAE,gBAAgB,EAAE,MAAM,gBAAgB,CAAC;AAE3E,qBACa,WAAY,YAAW,WAAW;IAC7C,WAAW,CAAC,OAAO,EAAE,gBAAgB,GAAG,OAAO;CAMhD"}

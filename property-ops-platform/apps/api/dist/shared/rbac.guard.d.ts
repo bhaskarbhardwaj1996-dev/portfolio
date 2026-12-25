@@ -1,0 +1,10 @@
+import { CanActivate, ExecutionContext } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { RbacService } from '../rbac/rbac.service';
+export declare class RbacGuard implements CanActivate {
+    private reflector;
+    private readonly rbacService;
+    constructor(reflector: Reflector, rbacService: RbacService);
+    canActivate(context: ExecutionContext): boolean;
+}
+//# sourceMappingURL=rbac.guard.d.ts.map
