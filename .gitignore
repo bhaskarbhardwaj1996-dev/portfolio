@@ -12,3 +12,6 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 node_modules
+property-ops-platform/
+AGENTS.md
+CLAUDE.md
