@@ -1,0 +1,1 @@
+{"version":3,"file":"properties.controller.d.ts","sourceRoot":"","sources":["../../src/properties/properties.controller.ts"],"names":[],"mappings":"AAGA,OAAO,EAAE,iBAAiB,EAAE,MAAM,sBAAsB,CAAC;AAEzD,qBAEa,oBAAoB;IACnB,OAAO,CAAC,QAAQ,CAAC,iBAAiB;gBAAjB,iBAAiB,EAAE,iBAAiB;IAI3D,IAAI,CAAQ,GAAG,EAAE,GAAG;CAQ3B"}
