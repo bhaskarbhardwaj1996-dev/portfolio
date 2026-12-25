@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, LayoutGrid, List } from "lucide-react";
 import type { Project, ProjectCategory } from "@/data/projects";
+import WaveButton from "@/components/ui/WaveButton";
 
 const SWISS_EASE = [0.16, 1, 0.3, 1] as const;
 const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
@@ -41,10 +42,10 @@ function Badge({ project }: { project: Project }) {
   if (!badge) return null;
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] ${
+      className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] ${
         badge.verified
           ? "border-[#059669]/30 bg-[#ECFDF5] text-[#047857]"
-          : "border-accent/25 bg-accent/[0.06] text-accent-ink"
+          : "border-accent/25 bg-accent-soft text-accent-ink"
       }`}
     >
       {badge.text}
@@ -54,23 +55,24 @@ function Badge({ project }: { project: Project }) {
 
 function Actions({ project }: { project: Project }) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
       {project.featured && project.caseStudy && (
-        <Link
+        <WaveButton
           href={`/work/${project.slug}`}
-          aria-label={`Read Case Study: ${project.name}`}
-          className="group/read inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-accent-ink"
+          variant="primary"
+          ariaLabel={`Read Case Study: ${project.name}`}
+          className="px-5 py-2.5 min-h-11"
         >
           Read Case Study
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover/read:translate-x-1" />
-        </Link>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
+        </WaveButton>
       )}
       <a
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Live Site: ${project.name} (opens in a new tab)`}
-        className="group/live inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/20 px-5 font-mono text-[11px] uppercase tracking-[0.12em] text-primary transition-colors hover:border-accent hover:text-accent-ink"
+        className="group/live inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary/20 bg-bg px-5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary transition-colors hover:border-accent hover:text-accent-ink"
       >
         Live Site
         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover/live:-translate-y-0.5 motion-safe:group-hover/live:translate-x-0.5" />
@@ -90,58 +92,61 @@ function ProjectCard({
   const external = !project.featured;
 
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden border-y border-primary/10 bg-surface transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent/45 hover:shadow-[0_30px_60px_-40px_rgba(17,17,17,0.45)] motion-safe:hover:-translate-y-1 sm:rounded-2xl sm:border-x">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-primary/12 bg-surface transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-accent/45 hover:shadow-[0_28px_56px_-36px_rgba(12,12,14,0.35)] motion-safe:hover:-translate-y-1">
       {/* Browser bar */}
-      <div className="flex items-center gap-3 border-b border-primary/10 bg-bg/70 px-4 py-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-primary/10 bg-bg px-4 py-2.5">
         <span aria-hidden="true" className="flex shrink-0 gap-1.5">
           <span className="h-2 w-2 rounded-full bg-accent" />
           <span className="h-2 w-2 rounded-full bg-primary/15" />
           <span className="h-2 w-2 rounded-full bg-primary/15" />
         </span>
-        <span className="min-w-0 truncate font-mono text-[11px] text-primary/70">
+        <span className="min-w-0 truncate font-mono text-[11px] text-muted">
           {getDomain(project.url)}
         </span>
+        <span className="w-6 shrink-0" aria-hidden="true" />
       </div>
 
-      {/* Duplicate of the text actions below, so hidden from keyboard and screen readers */}
+      {/* Zero-Crop Studio Mat */}
       <Link
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[16/10] overflow-hidden bg-bg"
+        className="block bg-[#ECEAE4] p-2 sm:p-2.5"
       >
-        <Image
-          src={project.img}
-          alt=""
-          fill
-          loading={position < 2 ? "eager" : "lazy"}
-          fetchPriority={position === 0 ? "high" : "auto"}
-          sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
-        />
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#121318]">
+          <Image
+            src={project.img}
+            alt=""
+            fill
+            loading={position < 2 ? "eager" : "lazy"}
+            fetchPriority={position === 0 ? "high" : "auto"}
+            sizes="(min-width: 1152px) 520px, (min-width: 768px) 46vw, calc(100vw - 40px)"
+            className="object-contain object-center transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.02]"
+          />
+        </div>
       </Link>
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-ink">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-accent-ink">
             {project.category}
-            <span className="text-primary/65"> · {project.role}</span>
+            <span className="text-muted"> · {project.role}</span>
           </p>
           <Badge project={project} />
         </div>
-        <h2 className="mt-3 text-2xl font-black tracking-[-0.03em]">
+        <h2 className="mt-3 text-2xl font-black tracking-[-0.03em] text-primary transition-colors group-hover:text-accent-ink">
           {project.name}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-primary/70">
+        <p className="mt-2 text-[15px] leading-relaxed text-muted">
           {project.summary}
         </p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
             <li
               key={tech}
-              className="rounded-full border border-primary/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-primary/70"
+              className="rounded-full border border-primary/15 bg-bg px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-muted"
             >
               {tech}
             </li>
@@ -157,19 +162,19 @@ function ProjectCard({
 
 function IndexRow({ project }: { project: Project }) {
   return (
-    <div className="grid grid-cols-12 items-center gap-4 px-5 py-4 transition-colors hover:bg-accent/[0.06]">
+    <div className="grid grid-cols-12 items-center gap-4 px-5 py-4 transition-colors hover:bg-accent-soft/60">
       <div className="col-span-3 min-w-0">
-        <h2 className="text-base font-bold tracking-tight">{project.name}</h2>
-        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-accent-ink">
+        <h2 className="text-base font-bold tracking-tight text-primary">
+          {project.name}
+        </h2>
+        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-accent-ink">
           {project.category}
         </p>
       </div>
-      <p className="col-span-2 min-w-0 font-mono text-[11px] leading-relaxed text-primary/70">
+      <p className="col-span-2 min-w-0 font-mono text-xs leading-relaxed text-muted">
         {project.stack.join(" · ")}
       </p>
-      <p className="col-span-2 min-w-0 text-sm text-primary/70">
-        {project.role}
-      </p>
+      <p className="col-span-2 min-w-0 text-sm text-muted">{project.role}</p>
       <div className="col-span-5 flex justify-end">
         <Actions project={project} />
       </div>
@@ -183,7 +188,6 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
   const rootRef = useRef<HTMLElement>(null);
   const filterRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // Compact Index is desktop only. Fall back to cards if the window narrows.
   useEffect(() => {
     const query = window.matchMedia("(min-width: 1024px)");
     const sync = () => {
@@ -206,7 +210,6 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
   function selectFilter(value: Filter) {
     setFilter(value);
     const root = rootRef.current;
-    // If the user has scrolled into the list, bring its start back into view.
     if (root && root.getBoundingClientRect().top < 0) {
       root.scrollIntoView({ block: "start" });
     }
@@ -223,19 +226,19 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
   }
 
   return (
-    <section ref={rootRef} aria-label="Project archive" className="scroll-mt-20">
+    <section ref={rootRef} aria-label="Project archive" className="scroll-mt-[72px] bg-bg-alt">
       {/* ============ STICKY FILTER RAIL ============ */}
       <motion.div
         layoutRoot
-        className="sticky top-20 z-30 border-b border-primary/10 bg-bg/90 backdrop-blur-md"
+        className="sticky top-[64px] sm:top-[68px] z-30 border-b border-primary/10 bg-bg/92 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 py-3">
           <motion.div
             layoutScroll
             role="toolbar"
             aria-label="Filter projects by category"
             onKeyDown={handleFilterKeys}
-            className="-mx-6 flex min-w-0 gap-2 overflow-x-auto px-6 py-1 [scrollbar-width:none] sm:mx-0 sm:px-1"
+            className="-mx-5 flex min-w-0 gap-2 overflow-x-auto px-5 py-1 no-scrollbar sm:mx-0 sm:px-1"
           >
             {FILTERS.map((value, index) => {
               const selected = value === filter;
@@ -249,10 +252,10 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
                   aria-pressed={selected}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => selectFilter(value)}
-                  className={`relative min-h-11 shrink-0 rounded-full border px-4 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+                  className={`relative min-h-11 shrink-0 rounded-full border px-4 font-mono text-xs uppercase tracking-[0.1em] transition-colors ${
                     selected
                       ? "border-transparent text-white"
-                      : "border-primary/15 bg-surface text-primary/75 hover:border-accent/45"
+                      : "border-primary/15 bg-surface text-muted hover:border-accent/45 hover:text-primary"
                   }`}
                 >
                   {selected && (
@@ -274,7 +277,7 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
           <div
             role="group"
             aria-label="Choose layout"
-            className="hidden shrink-0 gap-1 rounded-full border border-primary/10 bg-surface p-1 lg:flex"
+            className="hidden shrink-0 gap-1 rounded-full border border-primary/12 bg-surface p-1 lg:flex"
           >
             {(
               [
@@ -292,7 +295,7 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
                 className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors ${
                   view === id
                     ? "bg-accent-ink text-white"
-                    : "text-primary/70 hover:bg-accent/[0.06]"
+                    : "text-muted hover:bg-accent-soft hover:text-primary"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -307,15 +310,14 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
       </p>
 
       {/* ============ RESULTS ============ */}
-      <div className="mx-auto max-w-6xl px-6 py-10 md:py-16">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 py-10 md:py-16">
         <ul
           className={
             view === "grid"
-              ? "relative grid gap-8 md:grid-cols-2"
-              : "relative divide-y divide-primary/10 rounded-2xl border border-primary/10 bg-surface"
+              ? "relative grid gap-6 sm:gap-8 md:grid-cols-2"
+              : "relative divide-y divide-primary/10 overflow-hidden rounded-2xl border border-primary/12 bg-surface"
           }
         >
-          {/* initial={false}: server HTML renders fully visible, protecting LCP */}
           <AnimatePresence mode="popLayout" initial={false}>
             {visible.map((project, position) => (
               <motion.li
@@ -325,7 +327,7 @@ export default function ProjectsArchive({ projects }: { projects: Project[] }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.45, ease: SWISS_EASE }}
-                className={view === "grid" ? "-mx-6 min-w-0 sm:mx-0" : "min-w-0"}
+                className="min-w-0"
               >
                 {view === "grid" ? (
                   <ProjectCard project={project} position={position} />

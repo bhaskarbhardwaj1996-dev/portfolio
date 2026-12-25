@@ -7,12 +7,14 @@ import { FEATURED_PROJECTS, type Project } from "@/data/projects";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import SpotlightCard from "@/components/motion/SpotlightCard";
 import ProofViewer from "@/components/ProofViewer";
+import WaveButton from "@/components/ui/WaveButton";
+
+const SITE_URL = "https://www.bhaskardev.com";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Only the featured slugs exist. Anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -21,6 +23,10 @@ export function generateStaticParams() {
 
 function getCaseStudy(slug: string) {
   return FEATURED_PROJECTS.find((project) => project.slug === slug);
+}
+
+function getDomain(url: string) {
+  return new URL(url).hostname.replace(/^www\./, "");
 }
 
 export async function generateMetadata({
@@ -40,6 +46,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       siteName: "Bhaskar Bhardwaj",
+      locale: "en_US",
       title,
       description: project.summary,
       url: path,
@@ -55,10 +62,10 @@ export async function generateMetadata({
 }
 
 const PILL =
-  "inline-flex items-center rounded-full border border-accent/25 bg-accent/[0.06] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-ink";
+  "inline-flex items-center rounded-full border border-accent/25 bg-accent-soft px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent-ink";
 
 const VERIFIED_PILL =
-  "inline-flex items-center rounded-full border border-[#059669]/30 bg-[#ECFDF5] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#047857]";
+  "inline-flex items-center rounded-full border border-[#059669]/30 bg-[#ECFDF5] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#047857]";
 
 const LIFT =
   "transition duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:hover:-translate-y-0.5";
@@ -79,7 +86,7 @@ function SectionHeading({
       <p className={verified ? VERIFIED_PILL : PILL}>
         {step} · {label}
       </p>
-      <h2 className="mt-4 text-[1.75rem] font-black leading-tight tracking-[-0.03em] sm:text-4xl">
+      <h2 className="mt-4 text-[clamp(1.75rem,5vw,2.5rem)] font-black leading-tight tracking-[-0.03em] text-primary">
         {title}
       </h2>
     </Reveal>
@@ -97,7 +104,7 @@ function PagerCard({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className={`group relative block min-w-0 overflow-hidden px-6 py-10 transition-colors hover:bg-accent/[0.06] sm:py-14 ${
+      className={`group relative block min-w-0 overflow-hidden px-6 py-10 transition-colors hover:bg-accent-soft/70 sm:py-14 ${
         isNext ? "text-right" : ""
       }`}
     >
@@ -108,7 +115,7 @@ function PagerCard({
         }`}
       />
       <span
-        className={`flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-primary/65 ${
+        className={`flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted ${
           isNext ? "justify-end" : ""
         }`}
       >
@@ -120,10 +127,10 @@ function PagerCard({
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
         )}
       </span>
-      <span className="mt-3 block text-2xl font-black tracking-[-0.03em] group-hover:text-accent-ink sm:text-3xl">
+      <span className="mt-3 block text-2xl font-black tracking-[-0.03em] text-primary group-hover:text-accent-ink sm:text-3xl">
         {project.name}
       </span>
-      <span className="mt-1 block text-sm text-primary/65">{project.category}</span>
+      <span className="mt-1 block text-sm text-muted">{project.category}</span>
     </Link>
   );
 }
@@ -149,60 +156,115 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     { id: "outcome", label: verified ? "Verified Outcome" : "What Shipped" },
   ];
 
+  const caseStudyJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${SITE_URL}/work/${project.slug}#article`,
+        headline: `${project.name} — Engineering Case Study`,
+        description: project.summary,
+        image: `${SITE_URL}${project.img}`,
+        url: `${SITE_URL}/work/${project.slug}`,
+        author: { "@id": `${SITE_URL}/#person` },
+        publisher: { "@id": `${SITE_URL}/#person` },
+        mainEntityOfPage: `${SITE_URL}/work/${project.slug}`,
+        keywords: project.stack.join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: `${SITE_URL}/projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: project.name,
+            item: `${SITE_URL}/work/${project.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
-    <main className="pt-20">
+    <main className="pt-[72px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(caseStudyJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       {/* ============ HERO ============ */}
-      <header className="relative border-b border-primary/10 bg-swiss-grid">
+      <header className="relative border-b border-primary/10 bg-bg bg-swiss-grid overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_90%_0%,rgba(235,58,20,0.12),transparent_70%)]"
         />
-        <div className="relative mx-auto max-w-6xl px-6 pb-12 pt-6 md:pb-16 md:pt-10">
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-6 pb-12 pt-6 md:pb-16 md:pt-10">
           <Link
             href="/#work"
-            className="animate-hero-1 group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-primary/70 transition-colors hover:text-accent-ink"
+            className="animate-hero-1 group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-accent-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
             All case studies
           </Link>
 
-          <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="min-w-0 lg:col-span-6">
               <p className="animate-hero-1">
                 <span className={PILL}>
                   Case {String(index + 1).padStart(2, "0")} · {project.category}
                 </span>
               </p>
-              <h1 className="animate-hero-slide mt-5 text-[clamp(2.5rem,7vw,4.25rem)] font-black leading-[1.02] tracking-[-0.04em]">
+              <h1 className="animate-hero-slide mt-5 text-[clamp(2.35rem,7.5vw,4.25rem)] font-black leading-[1.03] tracking-[-0.04em] text-primary">
                 {project.name}
                 <span className="text-accent">.</span>
               </h1>
-              <p className="animate-hero-slide mt-5 max-w-xl text-base leading-relaxed text-primary/70 sm:text-lg">
+              <p className="animate-hero-slide mt-5 max-w-xl text-[15px] sm:text-lg leading-relaxed text-muted">
                 {project.summary}
               </p>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="animate-hero-4 group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent-ink"
-              >
-                Visit live site
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
-              </a>
+              <div className="animate-hero-4 mt-7">
+                <WaveButton href={project.url} external variant="primary" className="w-full sm:w-auto">
+                  Visit Live Site
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                </WaveButton>
+              </div>
             </div>
 
-            {/* Never animated: this is the likely LCP element */}
+            {/* Zero-Crop Browser Frame — never animated so LCP paints immediately */}
             <div className="min-w-0 lg:col-span-6">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-primary/10 bg-surface shadow-[0_35px_70px_-45px_rgba(17,17,17,0.5)]">
-                <Image
-                  src={project.img}
-                  alt={`${project.name} website`}
-                  fill
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(min-width: 1152px) 540px, (min-width: 1024px) 48vw, calc(100vw - 48px)"
-                  className="object-cover object-top"
-                />
+              <div className="overflow-hidden rounded-2xl border border-primary/12 bg-bg-alt shadow-[0_32px_64px_-40px_rgba(12,12,14,0.45)]">
+                <div className="flex items-center justify-between gap-3 border-b border-primary/10 bg-surface px-4 py-2.5">
+                  <span aria-hidden="true" className="flex shrink-0 gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-accent" />
+                    <span className="h-2 w-2 rounded-full bg-primary/15" />
+                    <span className="h-2 w-2 rounded-full bg-primary/15" />
+                  </span>
+                  <span className="min-w-0 truncate font-mono text-[11px] text-muted">
+                    {getDomain(project.url)}
+                  </span>
+                  <span className="w-6 shrink-0" aria-hidden="true" />
+                </div>
+                <div className="bg-[#ECEAE4] p-2 sm:p-2.5">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#121318]">
+                    <Image
+                      src={project.img}
+                      alt={`${project.name} website`}
+                      fill
+                      loading="eager"
+                      fetchPriority="high"
+                      sizes="(min-width: 1152px) 520px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
+                      className="object-contain object-center"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -219,14 +281,14 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               {metrics.map((metric, i) => (
                 <div
                   key={metric.label}
-                  style={{ animationDelay: `${0.24 + i * 0.07}s` }}
+                  style={{ animationDelay: `${0.16 + i * 0.06}s` }}
                   className={`animate-hero-4 flex min-w-0 flex-col-reverse justify-end rounded-2xl border p-4 sm:p-5 ${LIFT} hover:border-accent/50 ${
                     verified
                       ? "border-[#059669]/25 bg-[#ECFDF5]"
-                      : "border-accent/25 bg-accent/[0.06]"
+                      : "border-accent/25 bg-accent-soft"
                   }`}
                 >
-                  <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-primary/70">
+                  <dt className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
                     {metric.label}
                   </dt>
                   <dd
@@ -244,25 +306,27 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </header>
 
       {/* ============ BODY: SPEC RAIL + STORY ============ */}
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 md:py-20 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-6 py-14 md:py-20 lg:grid-cols-12">
         <aside className="min-w-0 lg:col-span-3">
-          <div className="rounded-2xl border border-accent/25 bg-accent/[0.04] p-5 lg:sticky lg:top-28">
+          <div className="rounded-2xl border border-primary/12 bg-surface p-5 lg:sticky lg:top-28 shadow-[0_14px_30px_-24px_rgba(12,12,14,0.18)]">
             <dl className="space-y-4">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary/65">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                   Role
                 </dt>
-                <dd className="mt-1 text-sm font-semibold">{project.role}</dd>
+                <dd className="mt-1 text-sm font-bold text-primary">
+                  {project.role}
+                </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary/65">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
                   Stack
                 </dt>
                 <dd className="mt-2 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-primary/15 bg-surface px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-primary/75"
+                      className="rounded-full border border-primary/15 bg-bg px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-muted"
                     >
                       {tech}
                     </span>
@@ -278,7 +342,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="group flex min-h-11 items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-primary/70 hover:text-accent-ink"
+                  className="group flex min-h-11 items-center justify-between font-mono text-xs uppercase tracking-[0.1em] text-muted hover:text-accent-ink"
                 >
                   0{i + 1} {section.label}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
@@ -293,7 +357,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           <section id="problem" className="scroll-mt-28">
             <SectionHeading step="01" label="Problem" title="What needed solving" />
             <Reveal delay={0.08}>
-              <p className="mt-6 border-l-2 border-accent pl-5 text-lg leading-relaxed text-primary/80 sm:pl-7 sm:text-2xl sm:leading-relaxed">
+              <p className="mt-6 border-l-2 border-accent pl-5 text-lg leading-relaxed text-primary/85 sm:pl-7 sm:text-2xl sm:leading-relaxed">
                 {problem}
               </p>
             </Reveal>
@@ -302,7 +366,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           {/* 02 Architecture */}
           <section
             id="architecture"
-            className="relative scroll-mt-28 overflow-hidden rounded-3xl bg-[#0A0A0A] bg-dark-grid p-5 text-white sm:p-10"
+            className="relative scroll-mt-28 overflow-hidden rounded-3xl bg-dark bg-dark-grid p-5 text-white sm:p-10"
           >
             <div
               aria-hidden="true"
@@ -310,10 +374,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             />
             <div className="relative">
               <Reveal>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF7A5C]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#FF7A5C]">
                   02 · Technical Architecture
                 </p>
-                <h2 className="mt-4 text-[1.75rem] font-black leading-tight tracking-[-0.03em] sm:text-4xl">
+                <h2 className="mt-4 text-[clamp(1.75rem,5vw,2.5rem)] font-black leading-tight tracking-[-0.03em]">
                   How it was built
                 </h2>
               </Reveal>
@@ -322,11 +386,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 {architecture.map((item, i) => (
                   <StaggerItem key={item}>
                     <div className={LIFT}>
-                      <SpotlightCard className="rounded-2xl border border-white/10 bg-[#111111]/90 p-5 hover:border-accent/50! sm:flex sm:gap-6 sm:p-6">
-                        <span className="inline-flex h-fit shrink-0 rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-xs text-[#FF7A5C]">
+                      <SpotlightCard className="rounded-2xl border border-white/12 bg-[#13151C]/90 p-5 hover:border-accent/50! sm:flex sm:gap-6 sm:p-6">
+                        <span className="inline-flex h-fit shrink-0 rounded-md border border-accent/30 bg-accent/15 px-2.5 py-1 font-mono text-xs font-semibold text-[#FF7A5C]">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <p className="mt-3 min-w-0 text-[15px] leading-relaxed text-white/80 sm:mt-0">
+                        <p className="mt-3 min-w-0 text-[15px] leading-relaxed text-white/85 sm:mt-0">
                           {item}
                         </p>
                       </SpotlightCard>
@@ -351,7 +415,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                 <StaggerItem key={item} className="h-full min-w-0">
                   <div
                     className={`flex h-full items-start gap-3 rounded-2xl border bg-surface p-5 ${LIFT} hover:border-accent/50 ${
-                      verified ? "border-[#059669]/25" : "border-primary/10"
+                      verified ? "border-[#059669]/25" : "border-primary/12"
                     }`}
                   >
                     <CheckCircle2
@@ -359,7 +423,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                         verified ? "text-[#059669]" : "text-accent"
                       }`}
                     />
-                    <p className="min-w-0 text-[15px] leading-relaxed text-primary/80">
+                    <p className="min-w-0 text-[15px] leading-relaxed text-primary/85">
                       {item}
                     </p>
                   </div>
@@ -374,20 +438,19 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             )}
 
             <Reveal>
-              <Link
-                href="/#contact"
-                className="group mt-10 inline-flex min-h-12 items-center gap-2 rounded-full border border-primary/20 bg-surface px-6 font-mono text-xs uppercase tracking-[0.14em] transition-colors hover:border-accent hover:text-accent-ink"
-              >
-                Discuss a similar build
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
-              </Link>
+              <div className="mt-10">
+                <WaveButton href="/#contact" variant="outline" className="w-full sm:w-auto">
+                  Discuss a similar build
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
+                </WaveButton>
+              </div>
             </Reveal>
           </section>
         </div>
       </div>
 
       {/* ============ PREVIOUS / NEXT ============ */}
-      <nav aria-label="More case studies" className="border-y border-primary/10 bg-surface">
+      <nav aria-label="More case studies" className="border-t border-primary/10 bg-surface">
         <div className="mx-auto grid max-w-6xl divide-y divide-primary/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           <PagerCard project={previous} direction="previous" />
           <PagerCard project={next} direction="next" />

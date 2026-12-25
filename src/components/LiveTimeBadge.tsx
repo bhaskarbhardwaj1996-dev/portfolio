@@ -6,14 +6,13 @@ export default function LiveTimeBadge() {
   const [timeStr, setTimeStr] = useState<string | null>(null);
 
   useEffect(() => {
-    const formatIST = () => {
-      return new Intl.DateTimeFormat("en-US", {
+    const formatIST = () =>
+      new Intl.DateTimeFormat("en-US", {
         timeZone: "Asia/Kolkata",
         hour: "2-digit",
         minute: "2-digit",
         hour12: true,
       }).format(new Date());
-    };
 
     setTimeStr(formatIST());
     const id = setInterval(() => setTimeStr(formatIST()), 30000);
@@ -21,18 +20,26 @@ export default function LiveTimeBadge() {
   }, []);
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-primary/15 bg-surface px-4 py-1.5 shadow-[0_1px_2px_rgba(17,17,17,0.04)]">
-      <span className="relative flex h-2 w-2" aria-hidden="true">
+    <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3.5 py-1.5 shadow-[0_1px_2px_rgba(12,12,14,0.04)] sm:px-4">
+      <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
       </span>
-      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary/80">
+
+      {/* Compact single-line copy on mobile (< sm) */}
+      <span className="sm:hidden whitespace-nowrap font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-primary">
+        Available · US/EU Remote Overlap
+      </span>
+
+      {/* Full copy + live IST clock on sm+ */}
+      <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.13em] text-primary">
         Available for Remote Roles · US / EU Overlap
       </span>
+
       {timeStr && (
         <>
-          <span className="hidden sm:inline text-primary/20">|</span>
-          <span className="hidden sm:inline font-mono text-[11px] tabular-nums text-primary/55">
+          <span className="hidden sm:inline text-primary/25">|</span>
+          <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-medium tabular-nums text-accent-ink">
             IST {timeStr}
           </span>
         </>
