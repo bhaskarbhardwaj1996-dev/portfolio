@@ -15,6 +15,11 @@ import { EXPERIENCE } from "@/data/experience";
 import LiveTimeBadge from "@/components/LiveTimeBadge";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import SpotlightCard from "@/components/motion/SpotlightCard";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const PROOF_METRICS = [
   { value: "4+ Years", label: "Production Experience" },
@@ -155,22 +160,40 @@ export default function HomePage() {
           {FEATURED_PROJECTS.map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.06}>
               <article className="group/card grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 rounded-2xl border border-primary/10 bg-surface p-5 sm:p-8 transition-all duration-500 hover:border-primary/25 hover:shadow-[0_20px_50px_-24px_rgba(17,17,17,0.16)]">
-                {/* Screenshot */}
-                <div className="lg:col-span-6">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="group/img relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-primary/10 bg-bg"
-                  >
-                    <Image
-                      src={project.img}
-                      alt={`${project.name} production website`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      priority={index === 0}
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover/img:scale-[1.03]"
-                    />
-                  </Link>
-                </div>
+                {/* Screenshot — Zero-Crop Viewport (handles 1080x517 to 1080x900) */}
+              <div className="lg:col-span-6 flex items-center">
+                <Link
+                  href={`/work/${project.slug}`}
+                  className="group/img block w-full overflow-hidden rounded-xl border border-primary/12 bg-bg-alt shadow-[0_16px_36px_-26px_rgba(12,12,14,0.3)]"
+                >
+                  {/* Browser Bar */}
+                  <div className="flex items-center justify-between gap-3 border-b border-primary/10 bg-surface px-3.5 py-2">
+                    <span aria-hidden="true" className="flex shrink-0 gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-accent" />
+                      <span className="h-2 w-2 rounded-full bg-primary/15" />
+                      <span className="h-2 w-2 rounded-full bg-primary/15" />
+                    </span>
+                    <span className="min-w-0 truncate font-mono text-[11px] text-muted">
+                      {new URL(project.url).hostname.replace(/^www\./, "")}
+                    </span>
+                    <span className="w-6 shrink-0" aria-hidden="true" />
+                  </div>
+
+                  {/* Studio Mat + object-contain = 0% cropping on every device */}
+                  <div className="bg-[#ECEAE4] p-2 sm:p-2.5">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#121318]">
+                      <Image
+                        src={project.img}
+                        alt={`${project.name} production website`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 520px"
+                        priority={index === 0}
+                        className="object-contain object-center transition-transform duration-700 ease-out group-hover/img:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
+                </Link>
+              </div>
 
                 {/* Engineering Details */}
                 <div className="lg:col-span-6 flex flex-col justify-between">
