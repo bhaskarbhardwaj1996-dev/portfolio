@@ -7,7 +7,7 @@ import WaveButton from "@/components/ui/WaveButton";
 import CopyEmailButton from "@/components/ui/CopyEmailButton";
 
 const SITE_URL = "https://www.bhaskardev.com";
-const TITLE = "Projects | Bhaskar Bhardwaj, WordPress & Web Platform Engineer";
+const TITLE = "Projects | Bhaskar Bhardwaj, Web Platform Engineer";
 const DESCRIPTION = `${PROJECTS.length} production websites across WordPress, Shopify and e-commerce, including ${FEATURED_PROJECTS.length} detailed engineering case studies.`;
 
 export const metadata: Metadata = {

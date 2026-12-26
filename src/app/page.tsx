@@ -1,3 +1,5 @@
+import WaveButton from "@/components/ui/WaveButton";
+import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -80,15 +82,14 @@ export default function HomePage() {
             <LiveTimeBadge />
           </div>
 
-          <h1 className="animate-hero-2 mt-7 max-w-4xl font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[4.35rem] font-black tracking-[-0.035em] leading-[1.03] text-primary">
-            WordPress &amp; Web Platform Engineer<span className="text-accent">.</span>
+          <h1 className="animate-hero-slide mt-6 max-w-4xl font-sans text-[clamp(2.35rem,8vw,4.5rem)] font-black tracking-[-0.04em] leading-[1.03] text-primary">
+            Web Platform Engineer<span className="text-accent">.</span>
           </h1>
 
-          <p className="animate-hero-3 mt-6 max-w-2xl text-base sm:text-lg text-primary/65 leading-relaxed">
-            4+ years building custom WordPress themes and plugins, Shopify &amp; WooCommerce
-            storefronts, and API-driven web platforms engineered for{" "}
-            <span className="text-primary font-medium">fast Core Web Vitals</span> and
-            conversion.
+          <p className="animate-hero-slide mt-5 max-w-2xl text-[15px] sm:text-lg text-muted leading-relaxed">
+            4+ years engineering fast, maintainable web platforms — from custom PHP &amp; WordPress
+            architectures to Shopify storefronts and API-driven systems built for{" "}
+            <span className="text-primary font-semibold">Core Web Vitals</span> and conversion.
           </p>
 
           <div className="animate-hero-4 mt-9 flex flex-wrap items-center gap-3.5">
@@ -420,39 +421,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ 5. CONTACT CTA ============ */}
-      <section id="contact" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <Reveal>
-          <SpotlightCard className="rounded-3xl border border-white/10 bg-primary text-white p-8 sm:p-14 md:p-16">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">// Contact</p>
-            <h2 className="mt-4 max-w-2xl font-sans text-3xl sm:text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.08]">
-              Hiring for a remote engineering role or need a reliable technical partner?
-            </h2>
-            <p className="mt-5 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed">
-              Reach out directly via email or LinkedIn. I typically reply within a few hours with
-              clear next steps.
-            </p>
+      {/* ============ 5. CONTACT CTA (ZERO MOBILE OVERFLOW) ============ */}
+      <section id="contact" className="bg-bg-alt py-16 sm:py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <Reveal>
+            <SpotlightCard className="relative rounded-3xl border border-white/12 bg-dark bg-dark-grid text-white p-6 sm:p-12 md:p-16 overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_95%_0%,rgba(235,58,20,0.22),transparent_70%)]"
+              />
+              <div className="relative min-w-0">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#FF7A5C]">
+                  // Contact
+                </p>
+                <h2 className="mt-4 max-w-2xl font-sans text-[clamp(1.85rem,6vw,3.25rem)] font-black tracking-[-0.035em] leading-[1.08]">
+                  Hiring for a remote engineering role or need a reliable technical partner?
+                </h2>
+                <p className="mt-4 max-w-xl text-[15px] sm:text-base text-white/75 leading-relaxed">
+                  Reach out directly via email or LinkedIn. I typically reply within a few hours
+                  with clear next steps.
+                </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="mailto:bhaskarbhardwaj1996@gmail.com"
-                className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-primary transition-all duration-300 hover:bg-accent hover:text-white hover:-translate-y-0.5"
-              >
-                <Mail className="w-4 h-4" />
-                bhaskarbhardwaj1996@gmail.com
-              </a>
-              <a
-                href="https://www.linkedin.com/in/bhaskar-bhardwaj-/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-accent hover:text-accent hover:-translate-y-0.5"
-              >
-                LinkedIn
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </SpotlightCard>
-        </Reveal>
+                <p className="mt-5 font-mono text-xs sm:text-sm text-white/85 break-all">
+                  Direct:{" "}
+                  <a
+                    href="mailto:bhaskarbhardwaj1996@gmail.com"
+                    className="underline decoration-accent/60 underline-offset-4 hover:text-[#FF7A5C]"
+                  >
+                    bhaskarbhardwaj1996@gmail.com
+                  </a>
+                </p>
+
+                <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                  <CopyEmailButton variant="light" className="w-full sm:w-auto" />
+                  <WaveButton
+                    href="mailto:bhaskarbhardwaj1996@gmail.com"
+                    variant="dark-outline"
+                    className="w-full sm:w-auto"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" />
+                    Open Mail App
+                  </WaveButton>
+                  <WaveButton
+                    href="https://www.linkedin.com/in/bhaskar-bhardwaj-/"
+                    external
+                    variant="dark-outline"
+                    className="w-full sm:w-auto"
+                  >
+                    LinkedIn
+                    <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </WaveButton>
+                </div>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </div>
       </section>
     </main>
   );

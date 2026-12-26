@@ -23,7 +23,7 @@ const SITE_URL = "https://www.bhaskardev.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bhaskar Bhardwaj — WordPress & Web Platform Engineer",
+    default: "Bhaskar Bhardwaj — Web Platform Engineer",
     template: "%s | Bhaskar Bhardwaj",
   },
   description:
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Bhaskar Bhardwaj", url: SITE_URL }],
   creator: "Bhaskar Bhardwaj",
   openGraph: {
-    title: "Bhaskar Bhardwaj — WordPress & Web Platform Engineer",
+    title: "Bhaskar Bhardwaj — Web Platform Engineer",
     description:
       "4+ years engineering custom WordPress themes/plugins, Shopify storefronts, and high-performance web platforms for agencies and brands.",
     url: SITE_URL,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhaskar Bhardwaj — WordPress & Web Platform Engineer",
+    title: "Bhaskar Bhardwaj — Web Platform Engineer",
     description:
       "4+ years engineering custom WordPress themes/plugins, Shopify storefronts, and fast Core Web Vitals experiences.",
   },
@@ -65,7 +65,7 @@ const SITE_JSON_LD = {
       "@id": `${SITE_URL}/#person`,
       name: "Bhaskar Bhardwaj",
       url: SITE_URL,
-      jobTitle: "WordPress & Web Platform Engineer",
+      jobTitle: "Web Platform Engineer",
       email: "mailto:bhaskarbhardwaj1996@gmail.com",
       sameAs: [
         "https://github.com/bhaskarbhardwaj1996-dev",

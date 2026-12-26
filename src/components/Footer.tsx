@@ -42,8 +42,7 @@ export default function Footer() {
             </div>
 
             <p className="max-w-sm text-sm leading-relaxed text-white/75">
-              WordPress &amp; Web Platform Engineer building custom PHP architectures,
-              Shopify storefronts, and fast Core Web Vitals experiences for remote teams.
+              Web Platform Engineer building custom PHP & WordPress architectures, Shopify storefronts, and fast Core Web Vitals experiences for remote teams.
             </p>
 
             <a
@@ -150,7 +149,7 @@ export default function Footer() {
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-white/60">
           <span>© {new Date().getFullYear()} Bhaskar Bhardwaj. All rights reserved.</span>
-          <span>WordPress &amp; Web Platform Engineer · bhaskardev.com</span>
+          <span>Web Platform Engineer · bhaskardev.com</span>
         </div>
       </div>
     </footer>

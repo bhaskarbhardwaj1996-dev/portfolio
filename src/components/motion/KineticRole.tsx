@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const SPECIALTIES = [
-  "Custom WordPress Architecture",
-  "High-Speed Shopify & WooCommerce",
-  "Core Web Vitals & API Systems",
+  "Custom Web & CMS Architecture",
+  "High-Speed E-Commerce Systems",
+  "Core Web Vitals & API Integrations",
 ];
 
 const SWISS_EASE = [0.16, 1, 0.3, 1] as const;

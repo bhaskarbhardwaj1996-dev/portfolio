@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Bhaskar Bhardwaj — WordPress & Web Platform Engineer";
+  "Bhaskar Bhardwaj — Web Platform Engineer";
 export const size = {
   width: 1200,
   height: 630,
@@ -97,7 +97,7 @@ export default function OpenGraphImage() {
               maxWidth: "960px",
             }}
           >
-            WordPress &amp; Web Platform Engineer.
+            Web Platform Engineer.
           </div>
           <div
             style={{
