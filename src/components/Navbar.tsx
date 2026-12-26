@@ -156,10 +156,15 @@ export default function Navbar() {
             </a>
             <Link
               href="/#contact"
-              className="wave-btn ml-1 inline-flex min-h-10 items-center rounded-full bg-primary border border-primary px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white hover:border-accent"
+              className="wave-btn group ml-1 inline-flex min-h-10 items-center rounded-full bg-primary border border-primary px-5 py-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-white hover:border-accent"
             >
               <span aria-hidden="true" className="wave-btn__fill bg-accent" />
-              <span className="relative z-10">Contact</span>
+              <span className="cta-roll relative z-10">
+                <span className="cta-roll__track">Contact</span>
+                <span aria-hidden="true" className="cta-roll__clone">
+                  Contact
+                </span>
+              </span>
             </Link>
           </div>
 

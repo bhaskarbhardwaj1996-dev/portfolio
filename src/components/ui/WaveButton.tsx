@@ -58,8 +58,11 @@ export default function WaveButton({
   const content = (
     <>
       <span aria-hidden="true" className={`wave-btn__fill ${styles.fill}`} />
-      <span className="relative z-10 inline-flex items-center justify-center gap-2.5">
-        {children}
+      <span className="cta-roll relative z-10">
+        <span className="cta-roll__track">{children}</span>
+        <span aria-hidden="true" className="cta-roll__clone">
+          {children}
+        </span>
       </span>
     </>
   );

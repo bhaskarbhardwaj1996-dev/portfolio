@@ -82,7 +82,7 @@ export default function HomePage() {
             <LiveTimeBadge />
           </div>
 
-          <h1 className="animate-hero-slide mt-6 max-w-4xl font-sans text-[clamp(2.35rem,8vw,4.5rem)] font-black tracking-[-0.04em] leading-[1.03] text-primary">
+          <h1 className="animate-hero-slide mt-6 max-w-4xl font-sans text-[clamp(2.35rem,8vw,4.5rem)] font-medium tracking-[-0.04em] leading-[1.03] text-primary">
             Web Platform Engineer<span className="text-accent">.</span>
           </h1>
 

@@ -39,7 +39,7 @@ export default function LiveTimeBadge() {
       {timeStr && (
         <>
           <span className="hidden sm:inline text-primary/25">|</span>
-          <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-medium tabular-nums text-accent-ink">
+          <span className="hidden sm:inline whitespace-nowrap font-mono text-xs font-medium tabular-nums text-accent-ink min-w-[92px]">
             IST {timeStr}
           </span>
         </>

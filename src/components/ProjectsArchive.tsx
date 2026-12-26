@@ -28,9 +28,11 @@ function getDomain(url: string) {
 
 function getBadge(project: Project) {
   if (!project.featured || !project.caseStudy) return null;
-  const { outcomeType, audits } = project.caseStudy;
+  const { outcomeType, audits, auditSummary } = project.caseStudy;
   const verified = outcomeType === "verified";
-  const score = audits?.find((audit) => audit.id === "mobile")?.score;
+  const score =
+    audits?.find((audit) => audit.id === "mobile")?.score ??
+    auditSummary?.find((audit) => audit.id === "mobile")?.performance;
   return {
     verified,
     text: verified && score ? `Case Study · ${score} Mobile Perf` : "Case Study",

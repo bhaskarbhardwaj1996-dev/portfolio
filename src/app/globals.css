@@ -11,7 +11,7 @@
   --color-accent-soft: #FFF1EC;
   --color-dark: #0B0C10;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -96,6 +96,7 @@
     box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+
 .wave-btn__fill {
   position: absolute;
   left: -25%;
@@ -159,4 +160,54 @@
   .wave-btn__fill {
     transition: none;
   }
+  .cta-roll__track, .cta-roll__clone { transition: none; }
+}
+
+/* ============ LUXURY ROLLING-TEXT CTA HOVER (0 KB JS, GPU-ONLY) ============ */
+.cta-roll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  line-height: 1.25;
+  padding-block: 1px;
+}
+
+.cta-roll__track,
+.cta-roll__clone {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.cta-roll__clone {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  transform: translate3d(0, 125%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cta-roll__track,
+  .wave-btn:hover .cta-roll__track {
+    transform: translate3d(0, -125%, 0);
+  }
+
+  .group:hover .cta-roll__clone,
+  .wave-btn:hover .cta-roll__clone {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.group:focus-visible .cta-roll__track,
+.wave-btn:focus-visible .cta-roll__track {
+  transform: translate3d(0, -125%, 0);
+}
+
+.group:focus-visible .cta-roll__clone,
+.wave-btn:focus-visible .cta-roll__clone {
+  transform: translate3d(0, 0, 0);
 }

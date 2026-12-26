@@ -141,7 +141,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const project = FEATURED_PROJECTS[index];
   if (!project?.caseStudy) notFound();
 
-  const { outcomeType, verification, problem, architecture, outcomes, audits } =
+  const { outcomeType, verification, problem, architecture, outcomes, audits, auditSummary } =
     project.caseStudy;
   const verified = outcomeType === "verified";
   const metrics = project.metrics ?? [];
@@ -434,6 +434,58 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             {audits && (
               <Reveal className="mt-10">
                 <ProofViewer audits={audits} source={verification} />
+              </Reveal>
+            )},
+
+            {!audits && auditSummary && (
+              <Reveal className="mt-10">
+                <div className="overflow-hidden rounded-3xl border border-[#059669]/25 bg-surface shadow-[0_24px_60px_-42px_rgba(5,150,105,0.45)]">
+                  <div className="border-b border-primary/10 bg-[#ECFDF5] px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#047857]">
+                      <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                      PageSpeed Insights Telemetry
+                    </span>
+                    <span className="font-mono text-[11px] text-[#047857]/90">
+                      96 A11y · 100 BP · 100 SEO · 3/3 Agentic
+                    </span>
+                  </div>
+
+                  <div className="divide-y divide-primary/10">
+                    {auditSummary.map((row) => (
+                      <div key={row.id} className="p-5 sm:p-6">
+                        <div className="mb-3 flex items-center justify-between gap-2">
+                          <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                            {row.label} Audit
+                          </h3>
+                          <span className="rounded-full border border-[#059669]/30 bg-[#ECFDF5] px-3 py-0.5 font-mono text-xs font-bold text-[#047857]">
+                            {row.performance} / 100
+                          </span>
+                        </div>
+                        <dl className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                          {row.readout.map((metric) => (
+                            <div
+                              key={`${row.id}-${metric.label}`}
+                              className="flex flex-col-reverse rounded-xl border border-primary/10 bg-bg px-3 py-2.5"
+                            >
+                              <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
+                                {metric.label}
+                              </dt>
+                              <dd className="font-mono text-sm font-bold text-primary">
+                                {metric.value}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+
+                  {verification && (
+                    <p className="border-t border-primary/10 bg-bg px-5 py-3 font-mono text-[11px] text-muted sm:px-6">
+                      Source: {verification}
+                    </p>
+                  )}
+                </div>
               </Reveal>
             )}
 

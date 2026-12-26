@@ -96,7 +96,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
-                  GitHub <ArrowUpRight className="h-3.5 w-3.5 text-white/45" />
+                  GitHub <ArrowUpRight className="h-3.5 w-3.5 text-white/65" />
                 </a>
               </li>
               <li>
@@ -106,7 +106,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                 >
-                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5 text-white/45" />
+                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5 text-white/65" />
                 </a>
               </li>
               <li>
@@ -128,7 +128,7 @@ export default function Footer() {
                 Location &amp; Overlap
               </p>
               <p className="mt-3 text-sm text-white/75">India · IST (UTC+5:30)</p>
-              <p className="mt-1 text-sm text-white/60">4+ hrs EU &amp; US Eastern overlap</p>
+              <p className="mt-1 text-sm text-white/75">4+ hrs EU &amp; US Eastern overlap</p>
               <a
                 href="tel:+917976620384"
                 className="mt-2 inline-block text-sm text-white/75 hover:text-white transition-colors"
@@ -147,7 +147,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-white/60">
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-white/75">
           <span>© {new Date().getFullYear()} Bhaskar Bhardwaj. All rights reserved.</span>
           <span>Web Platform Engineer · bhaskardev.com</span>
         </div>

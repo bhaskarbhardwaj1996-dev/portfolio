@@ -1,0 +1,19 @@
+# Bhaskar Bhardwaj — Web Platform Engineer
+
+> 4+ years building custom WordPress/PHP architectures, Shopify storefronts, API integrations, and fast Core Web Vitals web platforms. Based in India (IST, 4+ hrs US/EU overlap).
+
+## Primary Pages
+- Home: https://www.bhaskardev.com/
+- Projects Archive (10 production builds): https://www.bhaskardev.com/projects
+- Sitemap: https://www.bhaskardev.com/sitemap.xml
+
+## Case Studies
+- Aashray Homes (Verified: 99 Mobile / 100 Desktop Lighthouse Perf, Dec 18, 2026): https://www.bhaskardev.com/work/aashray-homes
+- Litadzmedia (Verified: 91 Mobile / 94 Desktop Lighthouse Perf, 100 SEO, 3/3 Agentic Browsing, Dec 26, 2026): https://www.bhaskardev.com/work/litadzmedia
+- Cane Creme (Native Shopify Liquid & JS): https://www.bhaskardev.com/work/cane-creme
+
+## Contact
+- Email: bhaskarbhardwaj1996@gmail.com
+- GitHub: https://github.com/bhaskarbhardwaj1996-dev
+- LinkedIn: https://www.linkedin.com/in/bhaskar-bhardwaj-/
+- Resume PDF: https://www.bhaskardev.com/resume/Bhaskar-Bhardwaj-Resume.pdf

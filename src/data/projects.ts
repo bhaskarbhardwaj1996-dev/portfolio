@@ -26,6 +26,18 @@ export interface CaseStudy {
   architecture: string[];
   outcomes: string[];
   audits?: ProofAudit[];
+  auditSummary?: AuditSummary[];
+}
+
+export interface AuditSummary {
+  id: "mobile" | "desktop";
+  label: string;
+  performance: string;
+  accessibility: string;
+  bestPractices: string;
+  seo: string;
+  agenticBrowsing: string;
+  readout: ProjectMetric[];
 }
 
 export interface Project {
@@ -147,30 +159,67 @@ export const PROJECTS: Project[] = [
     category: "Agency & Corporate",
     role: "WordPress Developer",
     summary:
-      "Responsive WordPress website for a digital marketing agency, covering service templates, lead capture, tracking script placement and technical SEO.",
+      "Responsive WordPress website for a digital marketing agency, engineered for clean service hierarchy, tracking placement, technical SEO, and verified 91 Mobile / 94 Desktop PageSpeed.",
     stack: ["WordPress", "PHP", "Technical SEO", "Analytics"],
     url: "https://litadzmedia.in/",
     img: "/images/project-litadzmedia.png",
     featured: true,
     metrics: [
-      { label: "Platform", value: "WordPress" },
-      { label: "Focus", value: "SEO & Tracking" },
-      { label: "Delivery", value: "End-to-End" },
+      { label: "Mobile Performance", value: "91 / 100" },
+      { label: "Desktop Performance", value: "94 / 100" },
+      { label: "SEO & Best Practices", value: "100 / 100" },
+      { label: "Agentic Browsing", value: "3 / 3" },
     ],
     caseStudy: {
-      outcomeType: "shipped",
+      outcomeType: "verified",
+      verification: "Lighthouse lab data via PageSpeed Insights, 26 Dec 2026",
       problem:
-        "A performance marketing agency needs a web presence where forms, campaign tracking and SEO metadata work without plugin conflicts.",
+        "A performance marketing agency needs a web presence where forms, campaign tracking and SEO metadata work without plugin conflicts or sluggish mobile performance.",
       architecture: [
         "Responsive WordPress templates structured around a clear service hierarchy and lead capture.",
         "Plugin compatibility issues resolved and analytics/tracking script placement standardized.",
         "Semantic heading structure and technical SEO foundations built into the templates.",
       ],
       outcomes: [
-        "Responsive service and lead-capture templates.",
-        "Plugin compatibility cleanup.",
-        "Standardized analytics and tracking script placement.",
-        "Technical SEO foundations.",
+        "91/100 Mobile Performance (FCP 2.6s, LCP 2.6s, TBT 0ms, CLS 0, SI 4.1s).",
+        "94/100 Desktop Performance (FCP 0.7s, LCP 0.7s, TBT 130ms, CLS 0, SI 1.9s).",
+        "100/100 SEO, 100/100 Best Practices, 96/100 Accessibility, and 3/3 Agentic Browsing on both mobile and desktop.",
+      ],
+      auditSummary: [
+        {
+          id: "mobile",
+          label: "Mobile",
+          performance: "91",
+          accessibility: "96",
+          bestPractices: "100",
+          seo: "100",
+          agenticBrowsing: "3/3",
+          readout: [
+            { label: "Perf", value: "91" },
+            { label: "FCP", value: "2.6s" },
+            { label: "LCP", value: "2.6s" },
+            { label: "TBT", value: "0ms" },
+            { label: "CLS", value: "0" },
+            { label: "SI", value: "4.1s" },
+          ],
+        },
+        {
+          id: "desktop",
+          label: "Desktop",
+          performance: "94",
+          accessibility: "96",
+          bestPractices: "100",
+          seo: "100",
+          agenticBrowsing: "3/3",
+          readout: [
+            { label: "Perf", value: "94" },
+            { label: "FCP", value: "0.7s" },
+            { label: "LCP", value: "0.7s" },
+            { label: "TBT", value: "130ms" },
+            { label: "CLS", value: "0" },
+            { label: "SI", value: "1.9s" },
+          ],
+        },
       ],
     },
   },
