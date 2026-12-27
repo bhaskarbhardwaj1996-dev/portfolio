@@ -71,7 +71,6 @@ const SITE_JSON_LD = {
       jobTitle: "Web Platform Engineer",
       email: "mailto:bhaskarbhardwaj1996@gmail.com",
       sameAs: [
-        "https://github.com/bhaskarbhardwaj1996-dev",
         "https://www.linkedin.com/in/bhaskar-bhardwaj-/",
       ],
       knowsAbout: [

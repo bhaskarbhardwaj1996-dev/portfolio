@@ -1,3 +1,5 @@
+import { TESTIMONIALS } from "@/data/testimonials";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import WaveButton from "@/components/ui/WaveButton";
 import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import Image from "next/image";
@@ -92,31 +94,27 @@ export default function HomePage() {
             <span className="text-primary font-semibold">Core Web Vitals</span> and conversion.
           </p>
 
-          <div className="animate-hero-4 mt-9 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-accent hover:-translate-y-0.5 shadow-sm"
-            >
+          <div className="animate-hero-4 mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <WaveButton href="#work" variant="primary">
               Read Case Studies
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
-            <a
-              href="https://github.com/bhaskarbhardwaj1996-dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-primary transition-all duration-300 hover:border-primary hover:-translate-y-0.5"
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </WaveButton>
+            <WaveButton
+              href="https://www.linkedin.com/in/bhaskar-bhardwaj-/"
+              external
+              variant="outline"
             >
-              GitHub
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
+              LinkedIn
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </WaveButton>
+            <WaveButton
               href="/resume/Bhaskar-Bhardwaj-Resume.pdf"
               download="Bhaskar-Bhardwaj-Resume.pdf"
-              className="group inline-flex items-center gap-2 rounded-full border border-primary/15 bg-bg/60 px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-primary/75 transition-all duration-300 hover:border-accent hover:text-accent hover:-translate-y-0.5"
+              variant="outline"
             >
-              Resume
-              <Download className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </a>
+              Resume PDF
+              <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </WaveButton>
           </div>
 
           {/* Proof Strip */}
@@ -339,15 +337,14 @@ export default function HomePage() {
                   with EU &amp; US Eastern schedules.
                 </p>
               </div>
-              <a
-                href="https://github.com/bhaskarbhardwaj1996-dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group shrink-0 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-accent hover:text-accent"
+              <WaveButton
+                href="/projects"
+                variant="dark-outline"
+                className="shrink-0 w-full md:w-auto"
               >
-                Inspect GitHub
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+                Explore All Projects
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </WaveButton>
             </SpotlightCard>
           </Reveal>
         </div>
@@ -421,8 +418,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ 5. CONTACT CTA (ZERO MOBILE OVERFLOW) ============ */}
-      <section id="contact" className="bg-bg-alt py-16 sm:py-20 md:py-28">
+      {/* ============ 5. CLIENT ENDORSEMENT ============ */}
+      <TestimonialsSection testimonials={TESTIMONIALS} />
+
+      {/* ============ 5. CLIENT ENDORSEMENT ============ */}
+      <TestimonialsSection testimonials={TESTIMONIALS} />
+
+      {/* ============ 6. CONTACT CTA (ZERO MOBILE OVERFLOW) ============ */}
+      <section id="contact" className="bg-bg py-16 sm:py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <Reveal>
             <SpotlightCard className="relative rounded-3xl border border-white/12 bg-dark bg-dark-grid text-white p-6 sm:p-12 md:p-16 overflow-hidden">

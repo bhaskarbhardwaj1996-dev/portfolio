@@ -91,16 +91,6 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-white/75">
               <li>
                 <a
-                  href="https://github.com/bhaskarbhardwaj1996-dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                >
-                  GitHub <ArrowUpRight className="h-3.5 w-3.5 text-white/65" />
-                </a>
-              </li>
-              <li>
-                <a
                   href="https://www.linkedin.com/in/bhaskar-bhardwaj-/"
                   target="_blank"
                   rel="noopener noreferrer"
