@@ -421,9 +421,6 @@ export default function HomePage() {
       {/* ============ 5. CLIENT ENDORSEMENT ============ */}
       <TestimonialsSection testimonials={TESTIMONIALS} />
 
-      {/* ============ 5. CLIENT ENDORSEMENT ============ */}
-      <TestimonialsSection testimonials={TESTIMONIALS} />
-
       {/* ============ 6. CONTACT CTA (ZERO MOBILE OVERFLOW) ============ */}
       <section id="contact" className="bg-bg py-16 sm:py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
