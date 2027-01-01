@@ -112,10 +112,15 @@
   pointer-events: none;
 }
 
-.wave-btn:hover .wave-btn__fill,
-.wave-btn:focus-visible .wave-btn__fill {
-  transform: translateY(8%) rotate(-2deg);
-  border-radius: 18% 18% 0 0;
+@media (hover: hover) and (pointer: fine) {
+  .wave-btn:hover .wave-btn__fill {
+    transform: translateY(8%) rotate(-2deg);
+    border-radius: 18% 18% 0 0;
+  }
+}
+
+.wave-btn:active {
+  transform: scale(0.98);
 }
 
 /* ============ SPOTLIGHT CARD (60FPS CSS VARS) ============ */
